@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NoorFast — GitHub Mockup Viewer</title>
+<style>
+:root{{--deep:#0b3a2b;--teal:#1bc9c2;--bg:#f3f7f5;--card:#fff;--muted:#5d6c66;--radius:20px;--shadow:0 12px 28px rgba(11,58,43,.14);}}
+*{{box-sizing:border-box}}html,body{{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:#0a0e0d}}
+header{{background:var(--deep);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}}
+h1{{font-size:16px;margin:0;font-weight:800;letter-spacing:.2px}}.hint{{opacity:.8;font-size:12px}}
+.wrap{{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:340px 1fr;gap:16px}}
+.panel{{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}}
+.phone{{width:414px;max-width:min(100%,414px);height:820px;margin:auto;border:10px solid #0f0f0f;border-radius:34px;overflow:hidden;background:#111;position:relative}}
+.phone img{{display:block;width:100%;height:100%;object-fit:cover;background:#111}}
+.thumbs{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}}
+.thumb{{display:flex;gap:8px;align-items:center;cursor:pointer;padding:8px;border-radius:12px;border:1px solid #e6efec;background:#fff}}
+.thumb:hover{{border-color:#cfe0db}}.thumb img{{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #e6efec}}
+.title{{font-weight:800}}.muted{{color:var(--muted);font-size:12px}}
+.controls{{display:flex;gap:8px;margin-top:8px}}button{{background:var(--deep);color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer}}
+button.secondary{{background:#e8f7f5;color:#0e4333}}footer{{text-align:center;color:var(--muted);font-size:12px;padding:14px 0 24px}}
+@media(max-width:900px){{.wrap{{grid-template-columns:1fr}}.phone{{margin-top:10px}}}}
+</style></head>
+<body>
+<header><h1>NoorFast — Visual Mockups</h1><div class="hint">Click a thumbnail to preview</div></header>
+<div class="wrap">
+  <aside class="panel">
+    <div class="controls">
+      <button onclick="prev()">◀ Prev</button>
+      <button onclick="next()">Next ▶</button>
+      <button class="secondary" onclick="toggleFit()">Toggle fit</button>
+    </div>
+    <div style="margin:10px 0 6px">Screens</div>
+    <div class="thumbs" id="thumbs"></div>
+  </aside>
+  <main class="panel" style="display:grid;place-items:center;">
+    <div class="phone"><img id="viewer" src="screens/" alt="Mockup"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;">
+      <span class="title" id="label">Home</span>
+      <span class="muted" id="path">screens/</span>
+    </div>
+  </main>
+</div>
+<footer>Settings → Pages → Deploy from a branch → <b>main</b> / <b>root</b>. Then open your Pages URL.</footer>
+<script>
+const screens = [];
+const labels = ["Welcome","Onboarding — About","Home","Fasts — List","Fast Form","AI Suhoor","AI Iftar","Hydration","Qibla & Mosques","Qur’an Log","Prayer Times","Settings","Ramadan Calendar","About"];
+let idx = 2; const thumbs=document.getElementById('thumbs'); const viewer=document.getElementById('viewer'); const label=document.getElementById('label'); const path=document.getElementById('path'); let contain=false;
+function set(i) { idx=i; const f=screens[idx]; viewer.src='screens/'+f; label.textContent=labels[idx]||f; path.textContent='screens/'+f; document.querySelectorAll('.thumb').forEach((t,k)=>t.style.borderColor=(k===idx?'#1bc9c2':'#e6efec')); }
+function prev() { set((idx-1+screens.length)%screens.length); }
+function next() { set((idx+1)%screens.length); }
+function toggleFit() { contain=!contain; viewer.style.objectFit=contain?'contain':'cover'; }
+screens.forEach((f,i)=>{ const el=document.createElement('div'); el.className='thumb'; el.onclick=()=>set(i); const img=document.createElement('img'); img.src='screens/'+f; const meta=document.createElement('div'); const t=document.createElement('div'); t.className='title'; t.textContent=labels[i]||f; const m=document.createElement('div'); m.className='muted'; m.textContent=f; meta.appendChild(t); meta.appendChild(m); el.appendChild(img); el.appendChild(meta); thumbs.appendChild(el); });
+if(screens.length>0) set(Math.min(idx, screens.length-1));
+</script>
+</body></html>
